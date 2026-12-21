@@ -1,0 +1,135 @@
+<Window x:Class="GameStoreApp.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ПС «Интернет-магазин видеоигр» — Авторизация"
+        Width="940" Height="610"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#F4F6FB">
+    <Grid Margin="20">
+        <Border Background="White" CornerRadius="14" BorderBrush="#E2E8F0" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="380"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Branding Hero Panel -->
+                <Border Grid.Column="0" Background="#0F172A" CornerRadius="13,0,0,13" Padding="28">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0">
+                            <Border Background="#4F46E5" CornerRadius="8" HorizontalAlignment="Left" Padding="10,5" Margin="0,0,0,14">
+                                <TextBlock Text="GAME STORE" Foreground="White" FontWeight="Bold" FontSize="11"/>
+                            </Border>
+                            <TextBlock Text="Интернет-магазин видеоигр" Foreground="White" FontSize="24" FontWeight="Bold" TextWrapping="Wrap"/>
+                            <TextBlock Text="Автоматизированная информационная система каталога видеоигр, обработки клиентских заказов, складского учёта и аналитической отчётности."
+                                       Foreground="#94A3B8" FontSize="12.5" Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="19"/>
+                        </StackPanel>
+
+                        <!-- Quick Demo Fill Panel -->
+                        <Border Grid.Row="1" Background="#1E293B" CornerRadius="10" Padding="16" VerticalAlignment="Center" Margin="0,16">
+                            <StackPanel>
+                                <TextBlock Text="Быстрое заполнение (тестовые роли):" Foreground="#E2E8F0" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                <Button Content="Администратор (admin@gamestore.ru)" Style="{StaticResource SidebarNavButton}" Background="#312E81" Foreground="White" Padding="10,7" Margin="0,0,0,6" Click="BtnQuickAdmin_Click"/>
+                                <Button Content="Менеджер (manager@gamestore.ru)" Style="{StaticResource SidebarNavButton}" Background="#1E3A8A" Foreground="White" Padding="10,7" Margin="0,0,0,6" Click="BtnQuickManager_Click"/>
+                                <Button Content="Клиент (ivanov@mail.ru)" Style="{StaticResource SidebarNavButton}" Background="#065F46" Foreground="White" Padding="10,7" Click="BtnQuickCustomer_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <StackPanel Grid.Row="2">
+                            <TextBlock x:Name="TxtDbMode" Text="СУБД: PostgreSQL / EF Core" Foreground="#94A3B8" FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <Button Content="⚙ Настройки подключения к БД PostgreSQL" Style="{StaticResource SecondaryButton}" Background="#1E293B" Foreground="#E2E8F0" BorderBrush="#334155" FontSize="11.5" Click="BtnDbSettings_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Right Form Panel -->
+                <Grid Grid.Column="1" Margin="38,26">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Mode Switcher -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,18">
+                        <Button x:Name="BtnTabLogin" Content="Вход в систему" Style="{StaticResource PrimaryButton}" Width="170" Margin="0,0,10,0" Click="BtnShowLogin_Click"/>
+                        <Button x:Name="BtnTabRegister" Content="Регистрация клиента" Style="{StaticResource SecondaryButton}" Width="185" Click="BtnShowRegister_Click"/>
+                    </StackPanel>
+
+                    <!-- Login Panel -->
+                    <StackPanel x:Name="PanelLogin" Grid.Row="1" VerticalAlignment="Center">
+                        <TextBlock Text="Авторизация пользователя" FontSize="21" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="Введите электронную почту и пароль вашей учётной записи" FontSize="12.5" Foreground="#64748B" Margin="0,4,0,20"/>
+
+                        <TextBlock Text="Электронная почта (Email):" FontSize="12.5" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5"/>
+                        <TextBox x:Name="TxtLoginEmail" Height="36" Margin="0,0,0,14"/>
+
+                        <TextBlock Text="Пароль:" FontSize="12.5" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,5"/>
+                        <PasswordBox x:Name="TxtLoginPassword" Height="36" Margin="0,0,0,16"/>
+
+                        <Border x:Name="LoginErrorBorder" Visibility="Collapsed" Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="6" Padding="10,7" Margin="0,0,0,14">
+                            <TextBlock x:Name="TxtLoginError" Foreground="#B91C1C" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Button Content="Войти в систему →" Style="{StaticResource PrimaryButton}" Height="40" FontSize="14" Click="BtnLoginSubmit_Click"/>
+                    </StackPanel>
+
+                    <!-- Registration Panel -->
+                    <StackPanel x:Name="PanelRegister" Grid.Row="1" Visibility="Collapsed">
+                        <TextBlock Text="Регистрация нового покупателя" FontSize="19" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,10"/>
+
+                        <TextBlock Text="Фамилия, имя, отчество (ФИО):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtRegFullName" Margin="0,0,0,8"/>
+
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Дата рождения:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                                <DatePicker x:Name="DpRegBirthDate" SelectedDate="2002-05-15"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Телефон:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                                <TextBox x:Name="TxtRegPhone" Text="+7 (913) "/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Text="Электронная почта (Email):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                        <TextBox x:Name="TxtRegEmail" Margin="0,0,0,8"/>
+
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Пароль:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                                <PasswordBox x:Name="TxtRegPassword"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Повтор пароля:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                                <PasswordBox x:Name="TxtRegPasswordConfirm"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <Border x:Name="RegMessageBorder" Visibility="Collapsed" Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="6" Padding="10,6" Margin="0,0,0,10">
+                            <TextBlock x:Name="TxtRegMessage" Foreground="#B91C1C" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+
+                        <Button Content="Создать аккаунт клиента" Style="{StaticResource SuccessButton}" Height="38" FontSize="13.5" Click="BtnRegisterSubmit_Click"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

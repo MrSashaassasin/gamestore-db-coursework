@@ -1,0 +1,98 @@
+<Window x:Class="GameStoreApp.Views.GameEditWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Карточка видеоигры"
+        Width="660" Height="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F6FB">
+    <Border Margin="16" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="22">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock x:Name="TxtHeader" Grid.Row="0" Text="Добавление новой видеоигры" FontSize="18" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,14"/>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="180"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Cover Preview -->
+                <StackPanel Grid.Column="0">
+                    <Border Height="230" Background="#0F172A" CornerRadius="8" BorderBrush="#CBD5E1" BorderThickness="1" ClipToBounds="True">
+                        <Image x:Name="ImgCoverPreview" Stretch="UniformToFill"/>
+                    </Border>
+                    <Button Content="Выбрать обложку (PNG/JPG)" Style="{StaticResource SecondaryButton}" FontSize="11.5" Margin="0,10,0,0" Click="BtnPickCover_Click"/>
+                    <TextBlock x:Name="TxtCoverInfo" Text="Файл обложки по умолчанию" FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <!-- Right Form Fields -->
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Наименование видеоигры:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                    <TextBox x:Name="TxtTitle" Margin="0,0,0,10"/>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.2*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="0.9*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Артикул (SKU):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="TxtArticle"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Цена (₽):" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="TxtPrice" Text="2990,00"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="На складе:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <TextBox x:Name="TxtStock" Text="10"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.4*"/>
+                            <ColumnDefinition Width="10"/>
+                            <ColumnDefinition Width="1*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Жанр:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <ComboBox x:Name="CmbGenre" DisplayMemberPath="Name" SelectedValuePath="IdGenre"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Возрастной рейтинг:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                            <ComboBox x:Name="CmbAgeRating">
+                                <ComboBoxItem Content="0+"/>
+                                <ComboBoxItem Content="6+"/>
+                                <ComboBoxItem Content="12+"/>
+                                <ComboBoxItem Content="16+" IsSelected="True"/>
+                                <ComboBoxItem Content="18+"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Игровая платформа:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CmbPlatform" DisplayMemberPath="Name" SelectedValuePath="IdPlatform" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Издатель / разработчик:" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,3"/>
+                    <ComboBox x:Name="CmbPublisher" DisplayMemberPath="Name" SelectedValuePath="IdPublisher" Margin="0,0,0,10"/>
+                </StackPanel>
+            </Grid>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                <Button Content="Отмена" Style="{StaticResource SecondaryButton}" Width="110" Margin="0,0,10,0" Click="BtnCancel_Click"/>
+                <Button Content="Сохранить игру" Style="{StaticResource PrimaryButton}" Width="155" Click="BtnSave_Click"/>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

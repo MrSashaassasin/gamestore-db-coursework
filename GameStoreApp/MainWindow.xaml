@@ -1,0 +1,851 @@
+﻿<Window x:Class="GameStoreApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Программная система «Интернет-магазин видеоигр»"
+        Width="1280" Height="820"
+        MinWidth="1100" MinHeight="720"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6FB">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="255"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT NAVIGATION SIDEBAR -->
+        <Border Grid.Column="0" Background="#0F172A" Padding="16">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Brand Header -->
+                <StackPanel Grid.Row="0" Margin="4,4,4,16">
+                    <TextBlock Text="GAME STORE" Foreground="White" FontSize="20" FontWeight="Bold"/>
+                    <TextBlock Text="Интернет-магазин видеоигр" Foreground="#94A3B8" FontSize="11.5"/>
+                </StackPanel>
+
+                <!-- User Profile Card -->
+                <Border Grid.Row="1" Background="#1E293B" CornerRadius="10" Padding="12" Margin="0,0,0,16">
+                    <StackPanel>
+                        <Border x:Name="BadgeRole" Background="#4F46E5" CornerRadius="5" HorizontalAlignment="Left" Padding="8,3" Margin="0,0,0,6">
+                            <TextBlock x:Name="TxtRoleBadge" Text="КЛИЕНТ" Foreground="White" FontSize="10.5" FontWeight="Bold"/>
+                        </Border>
+                        <TextBlock x:Name="TxtUserName" Text="Иванов Павел Сергеевич" Foreground="White" FontWeight="SemiBold" FontSize="13" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TxtUserEmail" Text="ivanov@mail.ru" Foreground="#94A3B8" FontSize="11.5" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Navigation Buttons -->
+                <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="НАВИГАЦИЯ" Foreground="#64748B" FontSize="10.5" FontWeight="Bold" Margin="8,0,0,6"/>
+                        <Button x:Name="NavCatalog" Content="🎮  Каталог видеоигр" Style="{StaticResource SidebarNavButton}" Click="NavCatalog_Click"/>
+                        <Button x:Name="NavCart" Content="🛒  Корзина (0)" Style="{StaticResource SidebarNavButton}" Click="NavCart_Click"/>
+                        <Button x:Name="NavMyOrders" Content="📦  Мои заказы и чеки" Style="{StaticResource SidebarNavButton}" Click="NavMyOrders_Click"/>
+
+                        <Button x:Name="NavManagerOrders" Content="📋  Обработка заказов" Style="{StaticResource SidebarNavButton}" Click="NavManagerOrders_Click"/>
+                        <Button x:Name="NavStock" Content="🏭  Контроль склада" Style="{StaticResource SidebarNavButton}" Click="NavStock_Click"/>
+
+                        <Button x:Name="NavAdminGames" Content="🗂  Управление каталогом" Style="{StaticResource SidebarNavButton}" Click="NavAdminGames_Click"/>
+                        <Button x:Name="NavAdminDirs" Content="📚  Справочники БД" Style="{StaticResource SidebarNavButton}" Click="NavAdminDirs_Click"/>
+                        <Button x:Name="NavAdminEmployees" Content="👥  Сотрудники и роли" Style="{StaticResource SidebarNavButton}" Click="NavAdminEmployees_Click"/>
+                        <Button x:Name="NavReports" Content="📊  Отчёты и аналитика" Style="{StaticResource SidebarNavButton}" Click="NavReports_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Footer -->
+                <StackPanel Grid.Row="3" Margin="0,12,0,0">
+                    <TextBlock x:Name="TxtSidebarDbStatus" Text="СУБД: активна" Foreground="#64748B" FontSize="10.5" TextWrapping="Wrap" Margin="4,0,4,10"/>
+                    <Button Content="← Сменить пользователя" Style="{StaticResource SecondaryButton}" Background="#1E293B" Foreground="#E2E8F0" BorderBrush="#334155" Click="BtnLogout_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- MAIN WORKSPACE -->
+        <Grid Grid.Column="1" Margin="20,16,20,16">
+            <TabControl x:Name="MainTabs" BorderThickness="0" Background="Transparent">
+                <TabControl.ItemContainerStyle>
+                    <Style TargetType="TabItem">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                    </Style>
+                </TabControl.ItemContainerStyle>
+
+                <!-- ========================================================= -->
+                <!-- TAB 0: КАТАЛОГ ВИДЕОИГР                                   -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabCatalog">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Top Header -->
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Каталог видеоигр" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                                <TextBlock x:Name="TxtCatalogCount" Text="Найдено позиций: 12" FontSize="12.5" Foreground="#64748B"/>
+                            </StackPanel>
+                            <Button x:Name="BtnGoCartTop" Grid.Column="1" Content="Перейти в корзину (0)" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center" Click="NavCart_Click"/>
+                        </Grid>
+
+                        <!-- Search & Filter Bar -->
+                        <Border Grid.Row="1" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14" Margin="0,0,0,14">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="10"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="2*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="1.3*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Поиск по названию или артикулу:" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,3"/>
+                                        <TextBox x:Name="TxtSearch" TextChanged="FilterChanged_Handler"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Жанр:" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,3"/>
+                                        <ComboBox x:Name="CmbFilterGenre" SelectionChanged="FilterCombo_SelectionChanged"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="4">
+                                        <TextBlock Text="Платформа:" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,3"/>
+                                        <ComboBox x:Name="CmbFilterPlatform" SelectionChanged="FilterCombo_SelectionChanged"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="6">
+                                        <TextBlock Text="Издатель:" FontSize="11.5" FontWeight="SemiBold" Foreground="#475569" Margin="0,0,0,3"/>
+                                        <ComboBox x:Name="CmbFilterPublisher" SelectionChanged="FilterCombo_SelectionChanged"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Grid Grid.Row="2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="140"/>
+                                        <ColumnDefinition Width="18"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="Цена от:" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
+                                        <TextBox x:Name="TxtMinPrice" Width="82" TextChanged="FilterChanged_Handler"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="до:" VerticalAlignment="Center" FontSize="12" Margin="0,0,6,0"/>
+                                        <TextBox x:Name="TxtMaxPrice" Width="95" TextChanged="FilterChanged_Handler"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="ChkInStockOnly" Grid.Column="4" Content="Только товары в наличии" VerticalAlignment="Center" FontSize="12.5" Checked="FilterChanged_Handler" Unchecked="FilterChanged_Handler"/>
+                                    <Button Grid.Column="6" Content="Сбросить фильтры" Style="{StaticResource SecondaryButton}" Padding="12,5" Click="BtnResetFilters_Click"/>
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- Catalog Cards Grid -->
+                        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+                            <ItemsControl x:Name="CatalogItemsControl">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Width="310" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Margin="0,0,14,14" Padding="12">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="96"/>
+                                                    <ColumnDefinition Width="12"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <!-- Cover Image -->
+                                                <Border Grid.Column="0" Height="132" CornerRadius="7" Background="#0F172A" VerticalAlignment="Top" ClipToBounds="True">
+                                                    <Image Source="{Binding CoverImage}" Stretch="UniformToFill"/>
+                                                </Border>
+
+                                                <!-- Card Info -->
+                                                <StackPanel Grid.Column="2">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="Bold" FontSize="13.5" Foreground="#0F172A" TextWrapping="Wrap" MaxHeight="38" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock FontSize="11.5" Foreground="#64748B" Margin="0,3,0,2">
+                                                        <Run Text="{Binding GenreName}"/>
+                                                        <Run Text=" • "/>
+                                                        <Run Text="{Binding PlatformName}"/>
+                                                    </TextBlock>
+                                                    <TextBlock FontSize="11" Foreground="#64748B" Margin="0,0,0,4">
+                                                        <Run Text="Изд.: "/>
+                                                        <Run Text="{Binding PublisherName}"/>
+                                                        <Run Text=" ("/>
+                                                        <Run Text="{Binding AgeRating}"/>
+                                                        <Run Text=")"/>
+                                                    </TextBlock>
+
+                                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                                        <TextBlock Text="{Binding RatingFormatted}" FontSize="11.5" FontWeight="SemiBold" Foreground="#D97706" Margin="0,0,10,0"/>
+                                                        <TextBlock Text="{Binding StockFormatted}" FontSize="11.5" FontWeight="SemiBold" Foreground="{Binding StockBadgeBrush}"/>
+                                                    </StackPanel>
+
+                                                    <TextBlock Text="{Binding PriceFormatted}" FontSize="15" FontWeight="Bold" Foreground="#4F46E5" Margin="0,0,0,8"/>
+
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Content="В корзину" Tag="{Binding IdGame}" Style="{StaticResource PrimaryButton}" Padding="10,5" FontSize="12" Margin="0,0,6,0" IsEnabled="{Binding IsInStock}" Click="BtnAddToCart_Click"/>
+                                                        <Button Content="Отзывы" Tag="{Binding IdGame}" Style="{StaticResource SecondaryButton}" Padding="10,5" FontSize="12" Click="BtnOpenReviews_Click"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 1: КОРЗИНА И ОФОРМЛЕНИЕ ЗАКАЗА (КЛИЕНТ)               -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabCart">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,14">
+                            <TextBlock Text="Корзина покупателя и оформление заказа" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock Text="Проверьте выбранные позиции, укажите количество и выберите способ оплаты" FontSize="12.5" Foreground="#64748B"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="GridCart" Grid.Row="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="115"/>
+                                <DataGridTextColumn Header="Наименование видеоигры" Binding="{Binding Title}" Width="*"/>
+                                <DataGridTextColumn Header="Платформа" Binding="{Binding PlatformName}" Width="145"/>
+                                <DataGridTextColumn Header="Цена за ед." Binding="{Binding UnitPriceFormatted}" Width="120"/>
+                                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="75"/>
+                                <DataGridTextColumn Header="На складе" Binding="{Binding AvailableStock}" Width="85"/>
+                                <DataGridTextColumn Header="Сумма" Binding="{Binding SubtotalFormatted}" Width="130"/>
+                                <DataGridTemplateColumn Header="Управление" Width="165">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <Button Content="−" Tag="{Binding IdGame}" Width="28" Margin="2" Click="BtnCartDec_Click"/>
+                                                <Button Content="+" Tag="{Binding IdGame}" Width="28" Margin="2" Click="BtnCartInc_Click"/>
+                                                <Button Content="Удалить" Tag="{Binding IdGame}" Padding="6,2" Margin="4,2" Click="BtnCartRemove_Click"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="2" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="18" Margin="0,14,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="320"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Способ оплаты заказа:" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,5"/>
+                                    <ComboBox x:Name="CmbPaymentMethod" DisplayMemberPath="MethodName" SelectedValuePath="IdPaymentMethod"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,24,0">
+                                    <TextBlock x:Name="TxtCartSummaryCount" Text="Товаров в корзине: 0 шт." FontSize="12.5" Foreground="#64748B" HorizontalAlignment="Right"/>
+                                    <TextBlock x:Name="TxtCartTotal" Text="Итого: 0,00 ₽" FontSize="20" FontWeight="Bold" Foreground="#4F46E5" HorizontalAlignment="Right"/>
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Content="Очистить" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Click="BtnClearCart_Click"/>
+                                    <Button Content="✓ Оформить заказ" Style="{StaticResource SuccessButton}" FontSize="14" Padding="20,10" Click="BtnCheckout_Click"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 2: МОИ ЗАКАЗЫ И ЧЕКИ PDF (КЛИЕНТ)                     -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabMyOrders">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1.2*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="История моих заказов и электронные чеки" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock Text="Выберите заказ для просмотра его состава, скачивания PDF-чека или публикации отзыва на купленную игру" FontSize="12.5" Foreground="#64748B"/>
+                        </StackPanel>
+
+                        <DataGrid x:Name="GridCustomerOrders" Grid.Row="1" SelectionChanged="GridCustomerOrders_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер заказа" Binding="{Binding OrderNumber}" Width="145"/>
+                                <DataGridTextColumn Header="Дата оформления" Binding="{Binding OrderDateFormatted}" Width="145"/>
+                                <DataGridTextColumn Header="Статус заказа" Binding="{Binding StatusName}" Width="135"/>
+                                <DataGridTextColumn Header="Способ оплаты" Binding="{Binding PaymentMethodName}" Width="210"/>
+                                <DataGridTextColumn Header="Менеджер" Binding="{Binding ManagerName}" Width="*"/>
+                                <DataGridTextColumn Header="Сумма заказа" Binding="{Binding TotalAmountFormatted}" Width="135"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Grid Grid.Row="2" Margin="0,14,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="TxtSelectedMyOrderTitle" Text="Позиции выбранного заказа:" FontSize="14.5" FontWeight="Bold" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Content="★ Оставить отзыв на игру" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" Click="BtnReviewFromOrder_Click"/>
+                                <Button Content="📄 Скачать чек заказа в PDF" Style="{StaticResource PrimaryButton}" Click="BtnDownloadMyReceipt_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid x:Name="GridCustomerOrderItems" Grid.Row="3">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Артикул" Binding="{Binding Game.Article}" Width="120"/>
+                                <DataGridTextColumn Header="Наименование игры" Binding="{Binding Game.Title}" Width="*"/>
+                                <DataGridTextColumn Header="Платформа" Binding="{Binding Game.Platform.Name}" Width="160"/>
+                                <DataGridTextColumn Header="Цена за ед." Binding="{Binding Price, StringFormat={}{0:N2} ₽}" Width="130"/>
+                                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="100"/>
+                                <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, StringFormat={}{0:N2} ₽}" Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 3: ОБРАБОТКА ЗАКАЗОВ (МЕНЕДЖЕР / АДМИНИСТРАТОР)       -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabManagerOrders">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="1.3*"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="0.9*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="Управление и обработка заказов клиентов" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock Text="Просмотр поступающих заказов, смена статусов жизненного цикла и формирование PDF-чеков" FontSize="12.5" Foreground="#64748B"/>
+                        </StackPanel>
+
+                        <Border Grid.Row="1" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="12" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="260"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="220"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="TxtOrderSearch" Grid.Column="0" ToolTip="Поиск по номеру заказа или ФИО клиента" TextChanged="ManagerOrderFilter_Changed"/>
+                                <ComboBox x:Name="CmbOrderStatusFilter" Grid.Column="2" SelectionChanged="ManagerOrderFilter_Changed"/>
+                                <Button Grid.Column="4" Content="Обновить список" Style="{StaticResource SecondaryButton}" Click="BtnRefreshOrders_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <DataGrid x:Name="GridAllOrders" Grid.Row="2" SelectionChanged="GridAllOrders_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Номер" Binding="{Binding OrderNumber}" Width="130"/>
+                                <DataGridTextColumn Header="Дата" Binding="{Binding OrderDateFormatted}" Width="130"/>
+                                <DataGridTextColumn Header="Клиент" Binding="{Binding CustomerName}" Width="185"/>
+                                <DataGridTextColumn Header="Телефон" Binding="{Binding CustomerPhone}" Width="135"/>
+                                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="115"/>
+                                <DataGridTextColumn Header="Способ оплаты" Binding="{Binding PaymentMethodName}" Width="165"/>
+                                <DataGridTextColumn Header="Менеджер" Binding="{Binding ManagerName}" Width="*"/>
+                                <DataGridTextColumn Header="Сумма" Binding="{Binding TotalAmountFormatted}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="3" Background="White" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="12,8" Margin="0,10,0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="185"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="10"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="TxtManagerSelectedOrder" Grid.Column="0" Text="Состав заказа:" FontWeight="Bold" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="Новый статус:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold"/>
+                                <ComboBox x:Name="CmbNewOrderStatus" Grid.Column="2" DisplayMemberPath="StatusName" SelectedValuePath="IdOrderStatus"/>
+                                <Button Grid.Column="4" Content="Применить статус" Style="{StaticResource PrimaryButton}" Click="BtnUpdateOrderStatus_Click"/>
+                                <Button Grid.Column="6" Content="📄 Чек PDF" Style="{StaticResource SecondaryButton}" Click="BtnManagerExportReceipt_Click"/>
+                            </Grid>
+                        </Border>
+
+                        <DataGrid x:Name="GridAllOrderItems" Grid.Row="4">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Артикул" Binding="{Binding Game.Article}" Width="120"/>
+                                <DataGridTextColumn Header="Видеоигра" Binding="{Binding Game.Title}" Width="*"/>
+                                <DataGridTextColumn Header="Платформа" Binding="{Binding Game.Platform.Name}" Width="155"/>
+                                <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2} ₽}" Width="125"/>
+                                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}" Width="90"/>
+                                <DataGridTextColumn Header="Сумма" Binding="{Binding LineTotal, StringFormat={}{0:N2} ₽}" Width="130"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 4: СКЛАДСКОЙ УЧЁТ И КОНТРОЛЬ ОСТАТКОВ                 -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabStock">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="Контроль остатков товара на складе" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock Text="Мониторинг складских запасов видеоигр, выявление дефицитных позиций и приёмка поставок" FontSize="12.5" Foreground="#64748B"/>
+                        </StackPanel>
+
+                        <Grid Grid.Row="1" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="16"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="White" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Наименований в каталоге" FontSize="11.5" Foreground="#64748B"/>
+                                    <TextBlock x:Name="TxtStockTotalTitles" Text="12" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="White" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Суммарный остаток копий" FontSize="11.5" Foreground="#64748B"/>
+                                    <TextBlock x:Name="TxtStockTotalUnits" Text="180 шт." FontSize="20" FontWeight="Bold" Foreground="#059669"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Background="#FFFBEB" CornerRadius="8" BorderBrush="#FDE68A" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Критический остаток (≤ 5 шт.)" FontSize="11.5" Foreground="#B45309"/>
+                                    <TextBlock x:Name="TxtStockLowCount" Text="2 поз." FontSize="20" FontWeight="Bold" Foreground="#D97706"/>
+                                </StackPanel>
+                            </Border>
+                            <CheckBox x:Name="ChkLowStockOnly" Grid.Column="6" Content="Только малый остаток (≤ 5)" VerticalAlignment="Center" FontWeight="SemiBold" Checked="ChkLowStockOnly_Changed" Unchecked="ChkLowStockOnly_Changed"/>
+                        </Grid>
+
+                        <DataGrid x:Name="GridStock" Grid.Row="2">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="115"/>
+                                <DataGridTextColumn Header="Наименование игры" Binding="{Binding Title}" Width="*"/>
+                                <DataGridTextColumn Header="Жанр" Binding="{Binding GenreName}" Width="125"/>
+                                <DataGridTextColumn Header="Платформа" Binding="{Binding PlatformName}" Width="145"/>
+                                <DataGridTextColumn Header="Издатель" Binding="{Binding PublisherName}" Width="150"/>
+                                <DataGridTextColumn Header="Цена" Binding="{Binding PriceFormatted}" Width="115"/>
+                                <DataGridTextColumn Header="Остаток (шт.)" Binding="{Binding StockQuantity}" Width="115"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <Border Grid.Row="3" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="16" Margin="0,12,0,0">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <TextBlock Text="Количество единиц:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                                <TextBox x:Name="TxtStockInput" Width="90" Text="10" Margin="0,0,12,0"/>
+                                <Button Content="+ Принять поставку на склад" Style="{StaticResource SuccessButton}" Margin="0,0,10,0" Click="BtnAddStock_Click"/>
+                                <Button Content="Установить точный остаток" Style="{StaticResource SecondaryButton}" Click="BtnSetExactStock_Click"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 5: УПРАВЛЕНИЕ КАТАЛОГОМ ИГР — CRUD (АДМИНИСТРАТОР)    -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabAdminGames">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Администрирование каталога видеоигр" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                                <TextBlock Text="Добавление, редактирование карточек игр, загрузка обложек и удаление неактуальных позиций" FontSize="12.5" Foreground="#64748B"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="+ Добавить игру" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="BtnAdminAddGame_Click"/>
+                                <Button Content="✎ Редактировать" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnAdminEditGame_Click"/>
+                                <Button Content="✕ Удалить" Style="{StaticResource DangerButton}" Click="BtnAdminDeleteGame_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid x:Name="GridAdminGames" Grid.Row="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding IdGame}" Width="50"/>
+                                <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="110"/>
+                                <DataGridTextColumn Header="Наименование игры" Binding="{Binding Title}" Width="*"/>
+                                <DataGridTextColumn Header="Жанр" Binding="{Binding GenreName}" Width="115"/>
+                                <DataGridTextColumn Header="Платформа" Binding="{Binding PlatformName}" Width="140"/>
+                                <DataGridTextColumn Header="Издатель" Binding="{Binding PublisherName}" Width="145"/>
+                                <DataGridTextColumn Header="Возраст" Binding="{Binding AgeRating}" Width="75"/>
+                                <DataGridTextColumn Header="Цена" Binding="{Binding PriceFormatted}" Width="110"/>
+                                <DataGridTextColumn Header="Склад" Binding="{Binding StockQuantity}" Width="75"/>
+                                <DataGridTextColumn Header="Рейтинг" Binding="{Binding RatingFormatted}" Width="110"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 6: СПРАВОЧНИКИ-КЛАССИФИКАТОРЫ (АДМИНИСТРАТОР)         -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabAdminDirs">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+                            <TextBlock Text="Ведение справочников-классификаторов" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock Text="Управление нормативно-справочной информацией: жанры игр, платформы, компании-издатели и страны" FontSize="12.5" Foreground="#64748B"/>
+                        </StackPanel>
+
+                        <TabControl Grid.Row="1" Background="White" BorderBrush="#E2E8F0" Padding="12">
+                            <!-- Жанры -->
+                            <TabItem Header="  Жанры видеоигр  " Padding="12,6">
+                                <Grid Margin="4,10,4,4">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid x:Name="GridGenres" Grid.Row="0" SelectionChanged="GridGenres_SelectionChanged">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding IdGenre}" Width="60"/>
+                                            <DataGridTextColumn Header="Наименование жанра" Binding="{Binding Name}" Width="220"/>
+                                            <DataGridTextColumn Header="Описание жанра" Binding="{Binding Description}" Width="*"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Grid Grid.Row="1" Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="220"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtGenreName" Grid.Column="0" ToolTip="Наименование жанра"/>
+                                        <TextBox x:Name="TxtGenreDesc" Grid.Column="2" ToolTip="Описание жанра"/>
+                                        <StackPanel Grid.Column="4" Orientation="Horizontal">
+                                            <Button Content="Добавить" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" Click="BtnAddGenre_Click"/>
+                                            <Button Content="Обновить" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="BtnUpdateGenre_Click"/>
+                                            <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="BtnDeleteGenre_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </TabItem>
+
+                            <!-- Платформы -->
+                            <TabItem Header="  Игровые платформы  " Padding="12,6">
+                                <Grid Margin="4,10,4,4">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid x:Name="GridPlatforms" Grid.Row="0" SelectionChanged="GridPlatforms_SelectionChanged">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding IdPlatform}" Width="60"/>
+                                            <DataGridTextColumn Header="Наименование платформы" Binding="{Binding Name}" Width="240"/>
+                                            <DataGridTextColumn Header="Описание платформы" Binding="{Binding Description}" Width="*"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Grid Grid.Row="1" Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="220"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtPlatformName" Grid.Column="0"/>
+                                        <TextBox x:Name="TxtPlatformDesc" Grid.Column="2"/>
+                                        <StackPanel Grid.Column="4" Orientation="Horizontal">
+                                            <Button Content="Добавить" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" Click="BtnAddPlatform_Click"/>
+                                            <Button Content="Обновить" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="BtnUpdatePlatform_Click"/>
+                                            <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="BtnDeletePlatform_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </TabItem>
+
+                            <!-- Издатели -->
+                            <TabItem Header="  Издатели и разработчики  " Padding="12,6">
+                                <Grid Margin="4,10,4,4">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid x:Name="GridPublishers" Grid.Row="0" SelectionChanged="GridPublishers_SelectionChanged">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding IdPublisher}" Width="60"/>
+                                            <DataGridTextColumn Header="Компания-издатель" Binding="{Binding Name}" Width="240"/>
+                                            <DataGridTextColumn Header="Контактное лицо" Binding="{Binding ContactPerson}" Width="220"/>
+                                            <DataGridTextColumn Header="Страна" Binding="{Binding Country.Name}" Width="*"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <Grid Grid.Row="1" Margin="0,12,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="190"/>
+                                            <ColumnDefinition Width="10"/>
+                                            <ColumnDefinition Width="170"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBox x:Name="TxtPubName" Grid.Column="0" ToolTip="Название издателя"/>
+                                        <TextBox x:Name="TxtPubContact" Grid.Column="2" ToolTip="Контактное лицо"/>
+                                        <ComboBox x:Name="CmbPubCountry" Grid.Column="4" DisplayMemberPath="Name" SelectedValuePath="IdCountry"/>
+                                        <StackPanel Grid.Column="6" Orientation="Horizontal">
+                                            <Button Content="Добавить" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" Click="BtnAddPublisher_Click"/>
+                                            <Button Content="Обновить" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="BtnUpdatePublisher_Click"/>
+                                            <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="BtnDeletePublisher_Click"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </TabItem>
+
+                            <!-- Страны -->
+                            <TabItem Header="  Страны  " Padding="12,6">
+                                <Grid Margin="4,10,4,4">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <DataGrid x:Name="GridCountries" Grid.Row="0" SelectionChanged="GridCountries_SelectionChanged">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="ID" Binding="{Binding IdCountry}" Width="70"/>
+                                            <DataGridTextColumn Header="Наименование страны" Binding="{Binding Name}" Width="*"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,0">
+                                        <TextBox x:Name="TxtCountryName" Width="280" Margin="0,0,10,0"/>
+                                        <Button Content="Добавить страну" Style="{StaticResource PrimaryButton}" Margin="0,0,6,0" Click="BtnAddCountry_Click"/>
+                                        <Button Content="Переименовать" Style="{StaticResource SecondaryButton}" Margin="0,0,6,0" Click="BtnUpdateCountry_Click"/>
+                                        <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="BtnDeleteCountry_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 7: УПРАВЛЕНИЕ СОТРУДНИКАМИ (АДМИНИСТРАТОР)            -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabAdminEmployees">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="Управление сотрудниками и правами доступа" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                                <TextBlock Text="Регистрация персонала, редактирование учётных записей, назначение ролей и блокировка доступа" FontSize="12.5" Foreground="#64748B"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                <Button Content="+ Добавить сотрудника" Style="{StaticResource PrimaryButton}" Margin="0,0,8,0" Click="BtnAddEmployee_Click"/>
+                                <Button Content="✎ Редактировать" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BtnEditEmployee_Click"/>
+                                <Button Content="Блокировать / Разблокировать" Style="{StaticResource DangerButton}" Click="BtnToggleBlockEmployee_Click"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <DataGrid x:Name="GridEmployees" Grid.Row="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="ID" Binding="{Binding IdEmployee}" Width="55"/>
+                                <DataGridTextColumn Header="ФИО сотрудника" Binding="{Binding FullName}" Width="260"/>
+                                <DataGridTextColumn Header="Служебный Email (логин)" Binding="{Binding Email}" Width="230"/>
+                                <DataGridTextColumn Header="Должностная роль" Binding="{Binding Role.RoleName}" Width="190"/>
+                                <DataGridTextColumn Header="Статус учётной записи" Binding="{Binding StatusDisplay}" Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </TabItem>
+
+                <!-- ========================================================= -->
+                <!-- TAB 8: ОТЧЁТЫ И АНАЛИТИКА ПРОДАЖ                          -->
+                <!-- ========================================================= -->
+                <TabItem x:Name="TabReports">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock x:Name="TxtReportsHeading" Text="Аналитика и отчёты по продажам" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                                <TextBlock x:Name="TxtReportsSubheading" Text="Формирование сводных отчётов по выручке за период, популярности видеоигр и статистике платформ" FontSize="12.5" Foreground="#64748B"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="📄 Экспорт отчёта в PDF" Style="{StaticResource PrimaryButton}" VerticalAlignment="Center" Click="BtnExportReportPdf_Click"/>
+                        </Grid>
+
+                        <!-- Period Selector -->
+                        <Border Grid.Row="1" Background="White" CornerRadius="10" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14,10" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Период с:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                                <DatePicker x:Name="DpReportFrom" Width="145" Margin="0,0,14,0"/>
+                                <TextBlock Text="по:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,8,0"/>
+                                <DatePicker x:Name="DpReportTo" Width="145" Margin="0,0,16,0"/>
+                                <Button Content="Сформировать отчёт и записать в журнал" Style="{StaticResource SuccessButton}" Click="BtnGenerateReport_Click"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- KPI Summary Row -->
+                        <Grid Grid.Row="2" Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="#EEF2FF" CornerRadius="8" BorderBrush="#C7D2FE" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Выручка за период" FontSize="11.5" Foreground="#4338CA"/>
+                                    <TextBlock x:Name="TxtKpiRevenue" Text="0,00 ₽" FontSize="19" FontWeight="Bold" Foreground="#312E81"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="2" Background="White" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Количество заказов" FontSize="11.5" Foreground="#64748B"/>
+                                    <TextBlock x:Name="TxtKpiOrders" Text="0" FontSize="19" FontWeight="Bold" Foreground="#0F172A"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="4" Background="White" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Продано экземпляров" FontSize="11.5" Foreground="#64748B"/>
+                                    <TextBlock x:Name="TxtKpiCopies" Text="0 шт." FontSize="19" FontWeight="Bold" Foreground="#059669"/>
+                                </StackPanel>
+                            </Border>
+                            <Border Grid.Column="6" Background="White" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="14,10">
+                                <StackPanel>
+                                    <TextBlock Text="Средний чек заказа" FontSize="11.5" Foreground="#64748B"/>
+                                    <TextBlock x:Name="TxtKpiAvgCheck" Text="0,00 ₽" FontSize="19" FontWeight="Bold" Foreground="#0F172A"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Report Subtabs -->
+                        <TabControl Grid.Row="3" Background="White" BorderBrush="#E2E8F0" Padding="8">
+                            <TabItem Header="  Топ продаваемых видеоигр  " Padding="12,6">
+                                <DataGrid x:Name="GridReportPopular" Margin="4">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="#" Binding="{Binding Rank}" Width="45"/>
+                                        <DataGridTextColumn Header="Артикул" Binding="{Binding Article}" Width="105"/>
+                                        <DataGridTextColumn Header="Видеоигра" Binding="{Binding Title}" Width="*"/>
+                                        <DataGridTextColumn Header="Жанр" Binding="{Binding GenreName}" Width="115"/>
+                                        <DataGridTextColumn Header="Платформа" Binding="{Binding PlatformName}" Width="135"/>
+                                        <DataGridTextColumn Header="Продано (шт.)" Binding="{Binding CopiesSold}" Width="105"/>
+                                        <DataGridTemplateColumn Header="Шкала выручки" Width="150">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <ProgressBar Value="{Binding BarWidthPercent}" Maximum="100" Height="12" Margin="6,0" Foreground="#4F46E5" Background="#E2E8F0"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                        <DataGridTextColumn Header="Выручка" Binding="{Binding RevenueFormatted}" Width="125"/>
+                                        <DataGridTextColumn Header="Оценка" Binding="{Binding RatingFormatted}" Width="75"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+
+                            <TabItem Header="  Выручка по датам  " Padding="12,6">
+                                <DataGrid x:Name="GridReportByDay" Margin="4">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Дата оформления" Binding="{Binding DateLabel}" Width="180"/>
+                                        <DataGridTextColumn Header="Количество заказов" Binding="{Binding OrdersCount}" Width="180"/>
+                                        <DataGridTextColumn Header="Продано копий" Binding="{Binding CopiesSold}" Width="180"/>
+                                        <DataGridTextColumn Header="Выручка за день" Binding="{Binding RevenueFormatted}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+
+                            <TabItem Header="  Статистика по жанрам и платформам  " Padding="12,6">
+                                <DataGrid x:Name="GridReportCategories" Margin="4">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Разрез аналитики" Binding="{Binding CategoryGroup}" Width="160"/>
+                                        <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="*"/>
+                                        <DataGridTextColumn Header="Заказов" Binding="{Binding OrdersCount}" Width="110"/>
+                                        <DataGridTextColumn Header="Продано копий" Binding="{Binding CopiesSold}" Width="130"/>
+                                        <DataGridTextColumn Header="Доля выручки" Binding="{Binding ShareFormatted}" Width="120"/>
+                                        <DataGridTextColumn Header="Выручка" Binding="{Binding RevenueFormatted}" Width="150"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+
+                            <TabItem Header="  Журнал отчётов БД (reports)  " Padding="12,6">
+                                <DataGrid x:Name="GridReportLog" Margin="4">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="ID" Binding="{Binding IdReport}" Width="60"/>
+                                        <DataGridTextColumn Header="Дата и время формирования" Binding="{Binding CreationDate, StringFormat=dd.MM.yyyy HH:mm}" Width="195"/>
+                                        <DataGridTextColumn Header="Наименование отчёта" Binding="{Binding ReportType}" Width="*"/>
+                                        <DataGridTextColumn Header="Сотрудник" Binding="{Binding Employee.FullName}" Width="240"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </TabItem>
+                        </TabControl>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>

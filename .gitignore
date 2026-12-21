@@ -1,0 +1,31 @@
+# Игнорируем всё, что не относится к исходному коду и SQL
+*
+!*/
+
+# Разрешаем файлы репозитория
+!/.gitignore
+!/README.md
+!/Database/**
+!/GameStoreApp/**
+!/Модели_данных/**
+
+# Артефакты сборки .NET
+/GameStoreApp/bin/
+/GameStoreApp/obj/
+*.user
+*.suo
+
+# Готовая сборка, архивы и служебные файлы (в репозиторий не входят)
+/Release_Portable/
+/START.cmd
+/Данные для входа.txt
+/запуск.md
+*.zip
+*.rar
+
+# IDE и ОС
+.vs/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
